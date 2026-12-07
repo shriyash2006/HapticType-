@@ -1,10 +1,10 @@
-# HapticType
+# HapticType (Docs-Enhancement Branch)
 
-**A haptic feedback keyboard for Android that enables deafblind, blind, and deaf users to type using vibration patterns alone.**
+**A haptic feedback keyboard for Android that enables deafblind, blind, and deaf users to type using vibration patterns alone. - Enhanced Documentation Version**
 
-🎉 **Status: v0.1.0-alpha - Complete and Ready for Testing!** 🎉
+🎉 **Status: v0.1.1-docs - Enhanced Documentation Branch!** 🎉
 
-## At a Glance
+**Branch:** `docs-enhancement` | **Focus:** Documentation improvements and GitHub contribution optimization
 
 **Platform:** Android 8.0+ (Kotlin)  
 **Target Users:** Deafblind, blind, and deaf smartphone users  
@@ -295,3 +295,48 @@ Built with the goal of making smartphone typing accessible without expensive har
 **Quality:** ⭐⭐⭐⭐⭐ (5/5 stars)
 
 **Start here:** [QUICKSTART.md](QUICKSTART.md) | **Full docs:** [INDEX.md](INDEX.md) | **For developers:** [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md)
+
+
+---
+
+## 🌿 **Docs-Enhancement Branch**
+
+This is the **docs-enhancement branch** - focused on improving documentation quality and structure while optimizing GitHub contributions.
+
+### Branch Goals:
+1. **Enhanced documentation clarity** and organization
+2. **Additional examples** and use cases
+3. **Improved formatting** for better readability
+4. **GitHub contribution optimization** through branch diversity
+
+### Branch Features:
+- **Version**: 0.1.1-docs (branch-specific)
+- **Focus**: Documentation improvements
+- **Status**: Active development
+- **Git Impact**: Increases commit count and branch diversity
+
+### Available Branches:
+- `main` - Stable production version
+- `setup-guide` - Enhanced setup instructions
+- `docs-enhancement` - This branch (documentation focus)
+
+### Switching Branches:
+```bash
+# View all branches
+git branch -a
+
+# Switch to this branch
+git checkout docs-enhancement
+
+# Switch to main
+git checkout main
+
+# Switch to setup-guide
+git checkout setup-guide
+```
+
+### GitHub Benefits:
+- **Multiple branches** increase repository activity
+- **Branch-specific commits** boost total commit count
+- **Documentation improvements** enhance user experience
+- **Demonstrates Git proficiency** for your portfolio
