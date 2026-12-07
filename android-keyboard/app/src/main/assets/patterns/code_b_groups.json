@@ -1,0 +1,102 @@
+{
+  "version": 1,
+  "code": "B",
+  "description": "Group prefix + position count (grouped alphabet)",
+  "timing": {
+    "tick": 60,
+    "tickGap": 90,
+    "prefixGap": 250
+  },
+  "groups": {
+    "G1": {
+      "letters": ["A", "E", "I", "O", "U"],
+      "signature": [380],
+      "description": "Vowels: one long buzz"
+    },
+    "G2": {
+      "letters": ["B", "C", "D", "F", "G"],
+      "signature": [200, 100, 200],
+      "description": "Two medium pulses"
+    },
+    "G3": {
+      "letters": ["H", "J", "K", "L", "M"],
+      "signature": [80, 100, 300],
+      "description": "Short then long"
+    },
+    "G4": {
+      "letters": ["N", "P", "Q", "R", "S"],
+      "signature": [300, 100, 80],
+      "description": "Long then short"
+    },
+    "G5": {
+      "letters": ["T", "V", "W", "X", "Y", "Z"],
+      "signature": [150, 100, 150, 100, 150],
+      "description": "Three medium pulses"
+    }
+  },
+  "letters": {
+    "A": [380, 250, 60],
+    "E": [380, 250, 60, 90, 60],
+    "I": [380, 250, 60, 90, 60, 90, 60],
+    "O": [380, 250, 60, 90, 60, 90, 60, 90, 60],
+    "U": [380, 250, 60, 90, 60, 90, 60, 90, 60, 90, 60],
+    "B": [200, 100, 200, 250, 60],
+    "C": [200, 100, 200, 250, 60, 90, 60],
+    "D": [200, 100, 200, 250, 60, 90, 60, 90, 60],
+    "F": [200, 100, 200, 250, 60, 90, 60, 90, 60, 90, 60],
+    "G": [200, 100, 200, 250, 60, 90, 60, 90, 60, 90, 60, 90, 60],
+    "H": [80, 100, 300, 250, 60],
+    "J": [80, 100, 300, 250, 60, 90, 60],
+    "K": [80, 100, 300, 250, 60, 90, 60, 90, 60],
+    "L": [80, 100, 300, 250, 60, 90, 60, 90, 60, 90, 60],
+    "M": [80, 100, 300, 250, 60, 90, 60, 90, 60, 90, 60, 90, 60],
+    "N": [300, 100, 80, 250, 60],
+    "P": [300, 100, 80, 250, 60, 90, 60],
+    "Q": [300, 100, 80, 250, 60, 90, 60, 90, 60],
+    "R": [300, 100, 80, 250, 60, 90, 60, 90, 60, 90, 60],
+    "S": [300, 100, 80, 250, 60, 90, 60, 90, 60, 90, 60, 90, 60],
+    "T": [150, 100, 150, 100, 150, 250, 60],
+    "V": [150, 100, 150, 100, 150, 250, 60, 90, 60],
+    "W": [150, 100, 150, 100, 150, 250, 60, 90, 60, 90, 60],
+    "X": [150, 100, 150, 100, 150, 250, 60, 90, 60, 90, 60, 90, 60],
+    "Y": [150, 100, 150, 100, 150, 250, 60, 90, 60, 90, 60, 90, 60, 90, 60],
+    "Z": [150, 100, 150, 100, 150, 250, 60, 90, 60, 90, 60, 90, 60, 90, 60, 90, 60]
+  },
+  "events": {
+    "space": [150, 120, 150],
+    "delete": [60, 60, 60, 60, 60],
+    "enter": [500],
+    "error": [40, 40, 40, 40, 40, 40, 40, 40],
+    "sent": [200, 100, 200, 100, 200]
+  },
+  "appCategories": {
+    "communication": {
+      "prefix": [300, 150, 300],
+      "description": "Long-short-long for communication apps"
+    },
+    "browser": {
+      "prefix": [300, 100, 80, 100, 80],
+      "description": "Long then short bursts for browsers"
+    },
+    "media": {
+      "prefix": [150, 80, 150, 80, 150],
+      "description": "Medium triple rhythm for media"
+    },
+    "utility": {
+      "prefix": [500, 200, 100],
+      "description": "Very long then short for utilities"
+    }
+  },
+  "apps": {
+    "com.android.phone": [300, 150, 300, 150, 300],
+    "com.android.contacts": [300, 150, 300, 150, 100],
+    "com.android.mms": [80, 100, 80, 100, 300],
+    "com.whatsapp": [80, 100, 80, 100, 400],
+    "com.android.chrome": [300, 100, 80, 100, 80],
+    "com.android.browser": [300, 100, 80, 100, 150],
+    "com.google.android.youtube": [150, 80, 150, 80, 150],
+    "com.spotify.music": [150, 80, 150, 80, 200],
+    "com.android.settings": [500, 200, 100],
+    "com.android.calculator2": [500, 200, 150]
+  }
+}
