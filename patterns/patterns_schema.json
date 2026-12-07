@@ -1,0 +1,170 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "HapticType Pattern Configuration",
+  "description": "Defines vibration patterns for letters, apps, and events",
+  "type": "object",
+  "required": ["version", "code", "timing", "letters"],
+  "properties": {
+    "version": {
+      "type": "integer",
+      "description": "Schema version for compatibility",
+      "minimum": 1
+    },
+    "code": {
+      "type": "string",
+      "description": "Code identifier (A, B, C, etc.)",
+      "pattern": "^[A-Z]$"
+    },
+    "description": {
+      "type": "string",
+      "description": "Human-readable description of the code"
+    },
+    "timing": {
+      "type": "object",
+      "description": "Base timing parameters in milliseconds",
+      "required": ["tick", "tickGap"],
+      "properties": {
+        "tick": {
+          "type": "integer",
+          "description": "Short pulse duration (ms)",
+          "minimum": 30,
+          "maximum": 200
+        },
+        "tickGap": {
+          "type": "integer",
+          "description": "Gap between ticks (ms)",
+          "minimum": 30,
+          "maximum": 300
+        },
+        "dot": {
+          "type": "integer",
+          "description": "Morse dot duration (ms)",
+          "minimum": 50
+        },
+        "dash": {
+          "type": "integer",
+          "description": "Morse dash duration (ms)",
+          "minimum": 150
+        },
+        "gap": {
+          "type": "integer",
+          "description": "Morse element gap (ms)",
+          "minimum": 50
+        },
+        "prefixGap": {
+          "type": "integer",
+          "description": "Gap between group prefix and count (ms)",
+          "minimum": 100
+        }
+      }
+    },
+    "groups": {
+      "type": "object",
+      "description": "Letter groups with shared signatures (for Code B)",
+      "patternProperties": {
+        "^G[0-9]+$": {
+          "type": "object",
+          "required": ["letters", "signature"],
+          "properties": {
+            "letters": {
+              "type": "array",
+              "description": "Letters in this group",
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Z]$"
+              }
+            },
+            "signature": {
+              "type": "array",
+              "description": "Group vibration signature [on, off, on, ...]",
+              "items": {
+                "type": "integer",
+                "minimum": 30
+              }
+            },
+            "description": {
+              "type": "string",
+              "description": "Group feel description"
+            }
+          }
+        }
+      }
+    },
+    "letters": {
+      "type": "object",
+      "description": "Per-letter vibration patterns",
+      "patternProperties": {
+        "^[A-Z]$": {
+          "type": "array",
+          "description": "Vibration waveform [vibrate_ms, pause_ms, vibrate_ms, ...]",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "minItems": 1
+        }
+      },
+      "minProperties": 26,
+      "maxProperties": 26
+    },
+    "events": {
+      "type": "object",
+      "description": "Event vibration patterns",
+      "properties": {
+        "space": {
+          "type": "array",
+          "items": {"type": "integer", "minimum": 0}
+        },
+        "delete": {
+          "type": "array",
+          "items": {"type": "integer", "minimum": 0}
+        },
+        "enter": {
+          "type": "array",
+          "items": {"type": "integer", "minimum": 0}
+        },
+        "error": {
+          "type": "array",
+          "items": {"type": "integer", "minimum": 0}
+        },
+        "sent": {
+          "type": "array",
+          "items": {"type": "integer", "minimum": 0}
+        }
+      }
+    },
+    "apps": {
+      "type": "object",
+      "description": "App identity patterns mapped to package names",
+      "patternProperties": {
+        "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$": {
+          "type": "array",
+          "description": "Vibration pattern for this app",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "appCategories": {
+      "type": "object",
+      "description": "Categorized app patterns with shared prefixes",
+      "patternProperties": {
+        "^[a-z_]+$": {
+          "type": "object",
+          "properties": {
+            "prefix": {
+              "type": "array",
+              "items": {"type": "integer", "minimum": 0}
+            },
+            "apps": {
+              "type": "array",
+              "items": {"type": "string"}
+            }
+          }
+        }
+      }
+    }
+  }
+}
