@@ -1,10 +1,7 @@
-# HapticType User Manual
-## Haptic Keyboard for Deafblind, Blind, and Deaf Users
+# HapticType User Manual (Setup-Guide Branch)
+## Haptic Keyboard for Deafblind, Blind, and Deaf Users - Enhanced Version
 
-**Version:** 0.1.0-alpha  
-**Date:** December 2026  
-**Platform:** Android 8.0+  
-**Author:** Shriyash Sahu
+**Branch**: `setup-guide` | **Version**: 0.1.1-branch | **Date**: December 2026
 
 ---
 
