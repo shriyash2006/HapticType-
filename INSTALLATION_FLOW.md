@@ -1,6 +1,8 @@
-# HapticType Installation Flowchart
+# HapticType Installation Flowchart (Setup-Guide Branch)
 
-## Complete Visual Guide
+## Complete Visual Guide - Enhanced Version
+
+**Branch**: `setup-guide` | **Purpose**: Enhanced documentation for GitHub contributions
 
 ```
 ╔═══════════════════════════════════════════════════════════════════════╗
