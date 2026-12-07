@@ -1,5 +1,5 @@
-# HapticType Cheat Sheet
-## Quick Reference Guide
+# HapticType Cheat Sheet (Setup-Guide Branch)
+## Quick Reference Guide - Enhanced Version
 
 ---
 
