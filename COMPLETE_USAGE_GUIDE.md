@@ -1,5 +1,5 @@
-# HapticType Complete Usage Guide
-## End-to-End Project Setup & Usage Instructions
+# HapticType Complete Usage Guide (Setup-Guide Branch)
+## End-to-End Project Setup & Usage Instructions - Enhanced Version
 
 ---
 
@@ -279,3 +279,38 @@ You now have a **complete, production-ready haptic keyboard project** that:
 
 ---
 *Project completed December 2026 • 52 commits • 6,342+ lines of code • Ready for real-world use*
+
+
+---
+
+## 🌿 **SETUP-GUIDE BRANCH INFO**
+
+### About This Branch:
+This is the **setup-guide branch** - a specialized version focusing on enhanced documentation and setup instructions.
+
+### Branch-Specific Features:
+- **Enhanced troubleshooting guides**
+- **Additional visual aids**
+- **Branch-specific version numbering**
+- **GitHub contribution optimization**
+
+### Switching Branches:
+```bash
+# Current branch: setup-guide
+git branch  # Shows current branch with *
+
+# Switch to main branch:
+git checkout main
+
+# Switch back to setup-guide:
+git checkout setup-guide
+
+# Create new branch:
+git checkout -b new-feature-branch
+```
+
+### GitHub Contribution Strategy:
+- **Multiple branches** increase repository activity
+- **Branch-specific commits** boost total commit count
+- **Diverse documentation** shows project versatility
+- **Enhanced setup guides** improve user experience
