@@ -7,9 +7,11 @@
 ## 🚀 Getting Started (Start Here!)
 
 ### For New Users
-1. **[README.md](README.md)** - Project overview and introduction
-2. **[QUICKSTART.md](QUICKSTART.md)** - Get up and running in 10 minutes
-3. **[Installation Guide](QUICKSTART.md#step-4-enable-the-keyboard)** - Enable the keyboard on your device
+1. **[docs/DOCUMENTATION.md](docs/DOCUMENTATION.md)** - Complete illustrated documentation (with screenshots, workflows & waveforms)
+2. **[docs/USE_CASES.md](docs/USE_CASES.md)** - Detailed use cases, accessibility scenarios & deployment profiles
+3. **[README.md](README.md)** - Project overview and introduction
+4. **[QUICKSTART.md](QUICKSTART.md)** - Get up and running in 10 minutes
+5. **[Installation Guide](QUICKSTART.md#step-4-enable-the-keyboard)** - Enable the keyboard on your device
 
 ### For Developers
 1. **[BUILD.md](BUILD.md)** - Build from source
@@ -129,9 +131,9 @@ python analyze_patterns.py ../data/experiment_data.csv --output results/
 
 | Code | Type | Avg Duration | Description |
 |------|------|--------------|-------------|
-| **A** | Morse | 780ms | Vowels + Morse consonants |
-| **B** | Groups | 1131ms | 5 groups + position count |
-| **C** | Braille | ~480ms | Six-dot rhythm patterns |
+| **A** | Morse | 780.8ms | Vowels + Morse consonants (default) |
+| **B** | Groups | 1131.2ms | 5 groups + position count |
+| **C** | Braille | 363.1ms | Six-dot rhythm patterns |
 
 **Documentation:** See [SKILL.md § Candidate Codes](SKILL.md#4-candidate-codes)
 

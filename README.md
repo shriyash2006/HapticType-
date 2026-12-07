@@ -1,3 +1,5 @@
+![HapticType Banner](docs/images/haptictype_hero.png)
+
 # HapticType
 
 **A haptic feedback keyboard for Android that enables deafblind, blind, and deaf users to type using vibration patterns alone.**
@@ -72,6 +74,9 @@ cd android-keyboard
 
 | Document | Purpose | Audience |
 |----------|---------|----------|
+| **[docs/DOCUMENTATION.md](docs/DOCUMENTATION.md)** | **Complete illustrated guide (with screenshots & waveforms)** | 📖 Everyone |
+| **[docs/USE_CASES.md](docs/USE_CASES.md)** | **Use cases, target users & deployment profiles** | 🌍 Everyone |
+| **[docs/USER_MANUAL.md](docs/USER_MANUAL.md)** | Detailed user manual with UI walkthrough | 👤 Users |
 | **[QUICKSTART.md](QUICKSTART.md)** | Get started in 10 min | 👤 Users |
 | **[BUILD.md](BUILD.md)** | Build & deployment | 👨‍💻 Developers |
 | **[SKILL.md](SKILL.md)** | Research methodology | 🔬 Researchers |
@@ -81,13 +86,28 @@ cd android-keyboard
 | **[COMPLETION_REPORT.md](COMPLETION_REPORT.md)** | Final delivery report | 📊 Reviewers |
 | **[INDEX.md](INDEX.md)** | Navigation hub | 🗺️ Everyone |
 
+## 🖼️ Visual Walkthrough & Screenshots
+
+### Use Cases & Accessibility Scenarios
+![HapticType Use Cases](docs/images/use_cases_matrix.png)
+
+### Settings & Active Keyboard Screenshots
+![HapticType Settings Screen](docs/images/screen_main_settings.png)
+
+![HapticType Active Keyboard Layout](docs/images/screen_keyboard_layout.png)
+
+### Feel-Before-Commit Flow & Waveforms
+![Feel-Before-Commit Interaction Model](docs/images/feel_before_commit_flow.png)
+
+![Vibration Waveform Guide](docs/images/vibration_waveforms_codes.png)
+
 ## 🎼 Three Vibration Codes
 
 | Code | Type | Avg Duration | Min Edit Dist | Description |
 |------|------|--------------|---------------|-------------|
-| **A** | Morse | 780ms | 1 | Vowel buzz + Morse consonants |
-| **B** | Groups | 1131ms | 2 | 5 groups + position counting |
-| **C** | Braille | ~480ms | Varies | Six-dot rhythm patterns |
+| **A** | Morse | 780.8ms | 1 | Vowel buzz + Morse consonants (default) |
+| **B** | Groups | 1131.2ms | 2 | 5 groups + position counting |
+| **C** | Braille | 363.1ms | 0 (B/L overlap) | Six-dot rhythm patterns |
 
 Each code is complete with 26 letters, scientifically designed, and ready for testing.
 
