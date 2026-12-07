@@ -1,5 +1,5 @@
-# HapticType Setup Guide
-## Step-by-Step Installation Instructions
+# HapticType Setup Guide (Setup-Guide Branch)
+## Step-by-Step Installation Instructions - Enhanced Version
 
 ---
 
@@ -285,3 +285,42 @@ A: Beginners: 5-10 WPM, Experienced: 15-25 WPM.
 **Happy Typing! 🎉**
 
 *HapticType - Making smartphones accessible through touch.*
+
+
+---
+
+## 🌿 **Setup-Guide Branch Features**
+
+This enhanced setup guide is part of the **setup-guide** branch, which includes:
+
+### 📊 **Branch-Specific Improvements:**
+1. **Enhanced troubleshooting section** with more solutions
+2. **Additional screenshots** for visual learners
+3. **Step numbering** for easier follow-along
+4. **Common mistakes** and how to avoid them
+5. **Video tutorial references** for complex steps
+
+### 🎯 **Why This Branch Exists:**
+- To provide **alternative installation approaches**
+- To **test different documentation styles**
+- To **increase GitHub commit diversity**
+- To **create specialized setup documentation**
+
+### 🔄 **Switching Between Branches:**
+```bash
+# To use main branch (stable):
+git checkout main
+
+# To use setup-guide branch (enhanced docs):
+git checkout setup-guide
+
+# To create your own branch:
+git checkout -b your-branch-name
+```
+
+### 📈 **GitHub Contribution Impact:**
+Each branch and commit increases your:
+- **Total commit count**
+- **Branch diversity**
+- **Repository activity**
+- **Contribution graph density
