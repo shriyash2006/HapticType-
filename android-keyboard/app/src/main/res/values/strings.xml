@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">HapticType</string>
+    <string name="keyboard_name">HapticType Keyboard</string>
+    
+    <!-- Descriptions -->
+    <string name="app_description">Haptic feedback keyboard for deafblind, blind, and deaf users</string>
+    <string name="keyboard_description">A keyboard that communicates through vibration patterns</string>
+    
+    <!-- Accessibility Service -->
+    <string name="accessibility_service_name">HapticType App Detector</string>
+    <string name="accessibility_service_description">Detects when apps open to provide app-identity vibrations. No data is collected or transmitted.</string>
+    
+    <!-- Settings -->
+    <string name="settings_title">HapticType Settings</string>
+    <string name="enable_keyboard_title">Enable Keyboard</string>
+    <string name="enable_keyboard_summary">Tap to enable HapticType in system settings</string>
+    <string name="select_keyboard_title">Select Keyboard</string>
+    <string name="select_keyboard_summary">Choose HapticType as your input method</string>
+    
+    <!-- Pattern Settings -->
+    <string name="pattern_code_title">Vibration Code</string>
+    <string name="pattern_code_summary">Select which pattern code to use</string>
+    <string name="speed_title">Vibration Speed</string>
+    <string name="speed_summary">Adjust how fast patterns play</string>
+    <string name="intensity_title">Vibration Intensity</string>
+    <string name="intensity_summary">Adjust how strong vibrations feel</string>
+    
+    <!-- Training Mode -->
+    <string name="training_mode_title">Training Mode</string>
+    <string name="training_mode_summary">Learn the vibration patterns</string>
+    <string name="start_training">Start Training</string>
+    <string name="training_progress">Progress: %1$d/%2$d</string>
+    
+    <!-- Help -->
+    <string name="help_title">How to Use</string>
+    <string name="help_feel_before_commit">Feel Before Commit: Touch a key to feel its pattern. Double-tap to type the letter.</string>
+    <string name="help_training">Training: Complete the training mode to learn all 26 letter patterns.</string>
+    <string name="help_speed">Speed: Slower speeds give more time to identify patterns. Increase speed as you improve.</string>
+    
+    <!-- Permissions -->
+    <string name="permission_vibrate">Vibration permission is required for haptic feedback</string>
+    <string name="permission_accessibility">Accessibility permission enables app-identity vibrations when apps open</string>
+    
+    <!-- Errors -->
+    <string name="error_no_vibrator">This device does not have a vibrator</string>
+    <string name="error_load_patterns">Failed to load vibration patterns</string>
+    <string name="error_keyboard_not_enabled">HapticType keyboard is not enabled</string>
+    
+    <!-- Research -->
+    <string name="research_mode_title">Research Mode</string>
+    <string name="research_mode_summary">Enable data collection for research</string>
+    <string name="export_data_title">Export Research Data</string>
+    <string name="export_data_summary">Export collected usage data</string>
+</resources>
