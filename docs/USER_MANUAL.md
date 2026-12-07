@@ -1,3 +1,5 @@
+![HapticType Banner](images/haptictype_hero.png)
+
 # HapticType User Manual
 ## Haptic Keyboard for Deafblind, Blind, and Deaf Users
 
@@ -96,6 +98,8 @@ cd android-keyboard
 
 ## Detailed Setup Steps
 
+![Android Installation and Activation Walkthrough](images/screen_android_setup_steps.png)
+
 ### Step 1: Enable Developer Options
 
 1. **Open Settings** on your Android phone
@@ -165,6 +169,8 @@ cd HapticType/android-keyboard
 
 ### Main Settings Screen
 
+![HapticType Settings Screen](images/screen_main_settings.png)
+
 When you open HapticType, you'll see:
 
 ```
@@ -196,6 +202,8 @@ When you open HapticType, you'll see:
 
 ### Keyboard Layout
 
+![HapticType Active Keyboard Layout](images/screen_keyboard_layout.png)
+
 HapticType uses a standard QWERTY layout:
 
 ```
@@ -218,6 +226,8 @@ HapticType uses a standard QWERTY layout:
 
 ### Feel-Before-Commit System
 
+![Feel-Before-Commit Interaction Model](images/feel_before_commit_flow.png)
+
 **IMPORTANT:** HapticType doesn't type when you first touch!
 
 1. **Touch a key**: Feel the vibration pattern
@@ -237,6 +247,10 @@ Result: "CAT"
 ```
 
 ### Three Vibration Codes
+
+![Vibration Waveform Guide](images/vibration_waveforms_codes.png)
+
+![Pattern Duration and Trade-off Analysis](images/code_comparison_metrics.png)
 
 HapticType has three coding systems:
 
