@@ -74,10 +74,11 @@ class AppDetectionService : AccessibilityService() {
     }
     
     /**
-     * Broadcast app change event to other components.
+     * Broadcast app change event to other components within this app.
      */
     private fun broadcastAppChange(packageName: String) {
         val intent = Intent(ACTION_APP_CHANGED).apply {
+            setPackage(this@AppDetectionService.packageName)
             putExtra(EXTRA_PACKAGE_NAME, packageName)
         }
         sendBroadcast(intent)
@@ -85,12 +86,16 @@ class AppDetectionService : AccessibilityService() {
     
     override fun onInterrupt() {
         Log.d(TAG, "Service interrupted")
-        hapticEngine.stop()
+        if (::hapticEngine.isInitialized) {
+            hapticEngine.stop()
+        }
     }
     
     override fun onDestroy() {
         super.onDestroy()
         Log.d(TAG, "Service destroyed")
-        hapticEngine.stop()
+        if (::hapticEngine.isInitialized) {
+            hapticEngine.stop()
+        }
     }
 }

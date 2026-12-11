@@ -60,16 +60,21 @@ data class VibrationPattern(
          * Create pattern from millisecond array.
          * Input: [vibrate, pause, vibrate, pause, ...]
          * Output: LongArray suitable for VibrationEffect.createWaveform()
+         * Note: Android's createWaveform expects [initialDelayOff, on, off, on, ...],
+         * so we prepend 0L as the initial delay.
          */
         fun fromMilliseconds(pattern: List<Int>, speedMultiplier: Float = 1.0f): VibrationPattern {
             val adjusted = pattern.map { (it / speedMultiplier).toLong().coerceAtLeast(1L) }
-            val timings = adjusted.toLongArray()
+            val timings = LongArray(adjusted.size + 1) { index ->
+                if (index == 0) 0L else adjusted[index - 1]
+            }
             val duration = adjusted.sum()
             return VibrationPattern(timings, null, duration)
         }
 
         /**
          * Create pattern with amplitude control.
+         * Prepends (0L delay, 0 amplitude) so index 1+ aligns [on, off, on, ...].
          */
         fun fromMillisecondsWithAmplitude(
             pattern: List<Int>,
@@ -77,16 +82,16 @@ data class VibrationPattern(
             speedMultiplier: Float = 1.0f
         ): VibrationPattern {
             val adjusted = pattern.map { (it / speedMultiplier).toLong().coerceAtLeast(1L) }
-            val timings = adjusted.toLongArray()
+            val timings = LongArray(adjusted.size + 1) { index ->
+                if (index == 0) 0L else adjusted[index - 1]
+            }
             
-            // Build amplitudes: vibrate at intensity, pause at 0
+            // Build amplitudes: index 0 is initial delay (0), odd indices vibrate, even indices pause
             val amplitudes = IntArray(timings.size) { index ->
-                if (index % 2 == 0) {
-                    // Vibrate pulse
-                    (255 * intensityMultiplier).toInt().coerceIn(1, 255)
-                } else {
-                    // Pause
+                if (index == 0 || index % 2 == 0) {
                     0
+                } else {
+                    (255 * intensityMultiplier).toInt().coerceIn(1, 255)
                 }
             }
             

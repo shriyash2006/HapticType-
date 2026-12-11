@@ -1,7 +1,9 @@
 package com.haptictype.keyboard.core
 
 import android.content.Context
+import android.media.AudioAttributes
 import android.os.Build
+import android.os.VibrationAttributes
 import android.os.VibrationEffect
 import android.os.Vibrator
 import android.os.VibratorManager
@@ -25,11 +27,15 @@ class HapticEngine(context: Context) {
     private val hasAmplitudeControl: Boolean = vibrator.hasAmplitudeControl()
     private val hasVibrator: Boolean = vibrator.hasVibrator()
     
-    private var speedMultiplier: Float = 1.0f
-    private var intensityMultiplier: Float = 1.0f
+    private val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+    private var speedMultiplier: Float = prefs.getFloat(KEY_SPEED, 1.0f).coerceIn(MIN_SPEED, MAX_SPEED)
+    private var intensityMultiplier: Float = prefs.getFloat(KEY_INTENSITY, 1.0f).coerceIn(MIN_INTENSITY, MAX_INTENSITY)
     
     companion object {
         private const val TAG = "HapticEngine"
+        private const val PREFS_NAME = "haptictype_prefs"
+        private const val KEY_SPEED = "speed_multiplier"
+        private const val KEY_INTENSITY = "intensity_multiplier"
         private const val MIN_SPEED = 0.5f
         private const val MAX_SPEED = 2.0f
         private const val MIN_INTENSITY = 0.3f
@@ -38,6 +44,14 @@ class HapticEngine(context: Context) {
     
     init {
         Log.d(TAG, "Initialized: hasVibrator=$hasVibrator, hasAmplitudeControl=$hasAmplitudeControl")
+    }
+
+    /**
+     * Reload saved speed and intensity from SharedPreferences.
+     */
+    fun reloadSettings() {
+        speedMultiplier = prefs.getFloat(KEY_SPEED, 1.0f).coerceIn(MIN_SPEED, MAX_SPEED)
+        intensityMultiplier = prefs.getFloat(KEY_INTENSITY, 1.0f).coerceIn(MIN_INTENSITY, MAX_INTENSITY)
     }
     
     /**
@@ -72,7 +86,8 @@ class HapticEngine(context: Context) {
     }
     
     /**
-     * Play a VibrationPattern object.
+     * Play a VibrationPattern object using accessibility vibration attributes
+     * so haptics work reliably even when cosmetic touch-feedback is disabled.
      */
     private fun playVibrationPattern(pattern: VibrationPattern, repeat: Boolean) {
         val repeatIndex = if (repeat) 0 else -1
@@ -83,7 +98,24 @@ class HapticEngine(context: Context) {
             VibrationEffect.createWaveform(pattern.timings, repeatIndex)
         }
         
-        vibrator.vibrate(effect)
+        vibrateWithAccessibilityUsage(effect)
+    }
+
+    private fun vibrateWithAccessibilityUsage(effect: VibrationEffect) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            val attrs = VibrationAttributes.Builder()
+                .setUsage(VibrationAttributes.USAGE_ACCESSIBILITY)
+                .build()
+            vibrator.vibrate(effect, attrs)
+        } else {
+            @Suppress("DEPRECATION")
+            val audioAttrs = AudioAttributes.Builder()
+                .setUsage(AudioAttributes.USAGE_ASSISTANCE_ACCESSIBILITY)
+                .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+                .build()
+            @Suppress("DEPRECATION")
+            vibrator.vibrate(effect, audioAttrs)
+        }
     }
     
     /**
@@ -100,6 +132,7 @@ class HapticEngine(context: Context) {
      */
     fun setSpeed(multiplier: Float) {
         speedMultiplier = multiplier.coerceIn(MIN_SPEED, MAX_SPEED)
+        prefs.edit().putFloat(KEY_SPEED, speedMultiplier).apply()
         Log.d(TAG, "Speed set to: $speedMultiplier")
     }
     
@@ -109,6 +142,7 @@ class HapticEngine(context: Context) {
      */
     fun setIntensity(multiplier: Float) {
         intensityMultiplier = multiplier.coerceIn(MIN_INTENSITY, MAX_INTENSITY)
+        prefs.edit().putFloat(KEY_INTENSITY, intensityMultiplier).apply()
         Log.d(TAG, "Intensity set to: $intensityMultiplier (supported: $hasAmplitudeControl)")
     }
     
@@ -139,7 +173,7 @@ class HapticEngine(context: Context) {
         if (!hasVibrator) return
         
         val effect = VibrationEffect.createOneShot(durationMs, VibrationEffect.DEFAULT_AMPLITUDE)
-        vibrator.vibrate(effect)
+        vibrateWithAccessibilityUsage(effect)
     }
     
     /**

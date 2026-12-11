@@ -14,6 +14,5 @@
         <item name="android:statusBarColor">?attr/colorPrimaryVariant</item>
         <!-- Accessibility optimizations -->
         <item name="android:textSize">18sp</item>
-        <item name="android:textColor">@color/black</item>
     </style>
 </resources>

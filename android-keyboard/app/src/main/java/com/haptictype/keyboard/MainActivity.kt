@@ -11,6 +11,8 @@ import androidx.appcompat.app.AppCompatActivity
 import com.haptictype.keyboard.core.HapticEngine
 import com.haptictype.keyboard.core.PatternManager
 
+import java.util.Locale
+
 /**
  * Main settings and configuration activity.
  */
@@ -49,15 +51,18 @@ class MainActivity : AppCompatActivity() {
         }
         
         // Speed control
+        val speedValueText = findViewById<TextView>(R.id.tv_speed_value)
+        val initialSpeed = hapticEngine.getSpeed()
+        speedValueText.text = String.format(Locale.US, "%.2fx", initialSpeed)
         findViewById<SeekBar>(R.id.seekbar_speed).apply {
             max = 100
-            progress = 50 // Default: 1.0x speed
+            progress = (((initialSpeed - 0.5f) / 1.5f) * 100f).toInt().coerceIn(0, 100)
             setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
                 override fun onProgressChanged(seekBar: SeekBar?, progress: Int, fromUser: Boolean) {
                     // Map 0-100 to 0.5-2.0
                     val speed = 0.5f + (progress / 100f) * 1.5f
                     hapticEngine.setSpeed(speed)
-                    findViewById<TextView>(R.id.tv_speed_value).text = String.format("%.2fx", speed)
+                    speedValueText.text = String.format(Locale.US, "%.2fx", speed)
                 }
                 override fun onStartTrackingTouch(seekBar: SeekBar?) {}
                 override fun onStopTrackingTouch(seekBar: SeekBar?) {}
@@ -65,22 +70,26 @@ class MainActivity : AppCompatActivity() {
         }
         
         // Intensity control
+        val intensityValueText = findViewById<TextView>(R.id.tv_intensity_value)
         if (hapticEngine.supportsAmplitudeControl()) {
+            val initialIntensity = hapticEngine.getIntensity()
+            intensityValueText.text = String.format(Locale.US, "%.0f%%", initialIntensity * 100)
             findViewById<SeekBar>(R.id.seekbar_intensity).apply {
                 max = 100
-                progress = 100 // Default: 1.0x intensity
+                progress = (((initialIntensity - 0.3f) / 0.7f) * 100f).toInt().coerceIn(0, 100)
                 setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
                     override fun onProgressChanged(seekBar: SeekBar?, progress: Int, fromUser: Boolean) {
                         // Map 0-100 to 0.3-1.0
                         val intensity = 0.3f + (progress / 100f) * 0.7f
                         hapticEngine.setIntensity(intensity)
-                        findViewById<TextView>(R.id.tv_intensity_value).text = String.format("%.0f%%", intensity * 100)
+                        intensityValueText.text = String.format(Locale.US, "%.0f%%", intensity * 100)
                     }
                     override fun onStartTrackingTouch(seekBar: SeekBar?) {}
                     override fun onStopTrackingTouch(seekBar: SeekBar?) {}
                 })
             }
         } else {
+            findViewById<SeekBar>(R.id.seekbar_intensity).isEnabled = false
             findViewById<TextView>(R.id.tv_intensity_note).text = 
                 "Intensity control not supported on this device"
         }
@@ -106,12 +115,20 @@ class MainActivity : AppCompatActivity() {
     }
     
     private fun testVibration() {
+        val statusView = findViewById<TextView>(R.id.tv_test_status)
+        if (!hapticEngine.isAvailable()) {
+            statusView.text = getString(R.string.error_no_vibrator)
+            return
+        }
+
         // Play pattern for letter 'A'
         val pattern = patternManager.getLetterPattern('A')
         if (pattern != null) {
             hapticEngine.playPattern(pattern)
+            statusView.text = "Playing Letter A pattern (${pattern.joinToString(", ")} ms) at ${String.format(Locale.US, "%.2fx", hapticEngine.getSpeed())}"
         } else {
             hapticEngine.playTest(500)
+            statusView.text = "Playing 500ms test vibration"
         }
     }
     
